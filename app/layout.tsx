@@ -64,7 +64,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       className={`${hankenGrotesk.variable} ${chivoMono.variable} h-full antialiased`}
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: `window.rcPreloaderStarted=performance.now();try{if(sessionStorage.getItem('rc-preloaded')==='1')document.documentElement.dataset.preloaded='1'}catch(e){}` }} />
+        <script dangerouslySetInnerHTML={{ __html: `try{if(sessionStorage.getItem('rc-preloaded')==='1')document.documentElement.dataset.preloaded='1';else sessionStorage.setItem('rc-preloaded','1')}catch(e){}` }} />
       </head>
       <body><Preloader images={frames} /><SiteMotion /><SmoothScroll /><a className="skip-link" href="#main-content">Skip to main content</a><PageTransition><Suspense fallback={<main className="loading-page" aria-label="Loading"><div /><div /><div /><span className="sr-only">Loading page</span></main>}>{children}<noscript data-route-content-ready="" /></Suspense></PageTransition><FeedbackPreview />{process.env.CHISEL_ENABLED === "1" && <ChiselPreview />}</body>
     </html>

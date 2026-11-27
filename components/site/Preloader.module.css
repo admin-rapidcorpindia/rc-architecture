@@ -1,3 +1,9 @@
+@property --rc-count {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
 .wrap {
   position: fixed;
   inset: 0;
@@ -8,16 +14,11 @@
   background: #fafafa;
   color: #202020;
   padding: clamp(18px, 1.6vw, 28px);
-  transition: opacity 340ms ease;
+  animation: leave 340ms ease calc(var(--rc-total) - 340ms) forwards;
 }
 
 :global(html[data-preloaded]) .wrap {
   display: none;
-}
-
-.leaving {
-  opacity: 0;
-  pointer-events: none;
 }
 
 .top {
@@ -31,13 +32,19 @@
 }
 
 .count {
+  counter-reset: progress var(--rc-count);
+  animation: count 1200ms linear 120ms forwards;
   font-variant-numeric: tabular-nums;
+}
+
+.count::after {
+  content: counter(progress, decimal-leading-zero);
 }
 
 .stage {
   display: grid;
-  place-items: center;
   flex: 1;
+  place-items: center;
 }
 
 .frame {
@@ -45,9 +52,11 @@
   width: clamp(160px, 15.6vw, 228px);
   aspect-ratio: 4 / 5;
   overflow: hidden;
-  transform: scale(1.1);
+  animation:
+    reveal 650ms cubic-bezier(0.22, 0.61, 0.36, 1) forwards,
+    close 360ms cubic-bezier(0.65, 0, 0.35, 1) calc(var(--rc-total) - 360ms) forwards;
   clip-path: polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%);
-  animation: reveal 650ms cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+  transform: scale(1.1);
 }
 
 .frame img {
@@ -57,21 +66,16 @@
   height: 100%;
   object-fit: cover;
   opacity: 0;
+  animation: cycle 1360ms ease-in-out both;
 }
 
-.frame .active {
-  opacity: 1;
-}
-
-.leaving .frame {
-  animation: close 360ms cubic-bezier(0.65, 0, 0.35, 1) forwards;
+@keyframes count {
+  to {
+    --rc-count: 100;
+  }
 }
 
 @keyframes reveal {
-  from {
-    clip-path: polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%);
-    transform: scale(1.1);
-  }
   to {
     clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
     transform: scale(1);
@@ -84,6 +88,24 @@
   }
   to {
     clip-path: polygon(0% 0%, 100% 0%, 100% 0%, 0% 0%);
+  }
+}
+
+@keyframes cycle {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  12%,
+  88% {
+    opacity: 1;
+  }
+}
+
+@keyframes leave {
+  to {
+    opacity: 0;
+    visibility: hidden;
   }
 }
 
