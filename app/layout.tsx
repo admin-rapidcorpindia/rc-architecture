@@ -8,6 +8,10 @@ import { SiteMotion } from "@/components/site/SiteMotion";
 import { PageTransition } from "@/components/site/PageTransition";
 import { FeedbackPreview } from "@rc/website-feedback/preview";
 import { ChiselPreview } from "@/components/chisel/ReviewClient";
+import { Preloader } from "@/components/site/Preloader";
+import { isSanityConfigured } from "@/sanity/env";
+import { getSanityClient } from "@/sanity/lib/client";
+import { preloaderImagesQuery } from "@/sanity/lib/queries";
 
 const hankenGrotesk = localFont({
   variable: "--font-hanken-grotesk",
@@ -37,13 +41,32 @@ export const metadata: Metadata = {
   description: "A Bengaluru-based design studio crafting high-impact spaces with purpose.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+async function preloaderFrames() {
+  if (!isSanityConfigured) return [];
+  try {
+    const sanityClient = await getSanityClient();
+    const frames = await sanityClient.fetch<{ url: string; alt: string }[]>(
+      preloaderImagesQuery,
+      {},
+      { next: { revalidate: 300 } },
+    );
+    return frames.filter((frame) => frame?.url);
+  } catch {
+    return [];
+  }
+}
+
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const frames = await preloaderFrames();
   return (
     <html
       lang="en"
       className={`${hankenGrotesk.variable} ${chivoMono.variable} h-full antialiased`}
     >
-      <body><SiteMotion /><SmoothScroll /><a className="skip-link" href="#main-content">Skip to main content</a><PageTransition><Suspense fallback={<main className="loading-page" aria-label="Loading"><div /><div /><div /><span className="sr-only">Loading page</span></main>}>{children}<noscript data-route-content-ready="" /></Suspense></PageTransition><FeedbackPreview />{process.env.CHISEL_ENABLED === "1" && <ChiselPreview />}</body>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: `try{if(sessionStorage.getItem('rc-preloaded')==='1')document.documentElement.dataset.preloaded='1'}catch(e){}` }} />
+      </head>
+      <body><Preloader images={frames} /><SiteMotion /><SmoothScroll /><a className="skip-link" href="#main-content">Skip to main content</a><PageTransition><Suspense fallback={<main className="loading-page" aria-label="Loading"><div /><div /><div /><span className="sr-only">Loading page</span></main>}>{children}<noscript data-route-content-ready="" /></Suspense></PageTransition><FeedbackPreview />{process.env.CHISEL_ENABLED === "1" && <ChiselPreview />}</body>
     </html>
   );
 }

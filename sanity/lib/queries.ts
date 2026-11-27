@@ -188,3 +188,10 @@ export const blogPostBySlugQuery = defineQuery(`
     "relatedPosts": relatedPosts[]->${blogPostProjection}
   }
 `);
+
+export const preloaderImagesQuery = defineQuery(`
+  *[_type == "project" && defined(coverImage.asset->url)] | order(_updatedAt desc)[0...8]{
+    "url": coverImage.asset->url,
+    "alt": coalesce(coverImage.alt, title, "")
+  }
+`);
