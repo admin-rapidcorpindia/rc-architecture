@@ -22,7 +22,10 @@ export function Preloader({ images }: { images: Frame[] }) {
               alt=""
               width={480}
               height={600}
-              style={{ animationDelay: `${650 + index * PER_IMAGE}ms` }}
+              style={{
+                animationDelay: `${650 + index * PER_IMAGE}ms`,
+                animationDuration: index === images.length - 1 ? `${TOTAL - 650 - (images.length - 1) * PER_IMAGE}ms` : undefined,
+              }}
               loading="eager"
               decoding="async"
             />
