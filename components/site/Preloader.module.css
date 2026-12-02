@@ -33,7 +33,7 @@
 
 .wordmark {
   display: block;
-  width: clamp(76px, 6.6vw, 104px);
+  width: clamp(104px, 8.4vw, 132px);
   height: auto;
 }
 
