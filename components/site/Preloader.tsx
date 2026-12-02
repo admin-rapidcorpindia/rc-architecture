@@ -1,3 +1,4 @@
+import { Wordmark } from "./Wordmark";
 import styles from "./Preloader.module.css";
 
 type Frame = { url: string; alt: string; width?: number; height?: number };
@@ -10,7 +11,7 @@ export function Preloader({ images }: { images: Frame[] }) {
   return (
     <div className={styles.wrap} data-preloader aria-hidden="true" style={{ ["--rc-total" as string]: `${TOTAL}ms` }}>
       <div className={styles.top}>
-        <span className={styles.label}>RC Architecture</span>
+        <Wordmark className={styles.wordmark} />
         <span className={styles.count} />
       </div>
       <div className={styles.stage}>
