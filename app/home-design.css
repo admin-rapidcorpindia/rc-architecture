@@ -58,6 +58,14 @@
   }
 }
 
+@media (max-width: 600px) {
+  .home-page .hero {
+    height: clamp(540px, 78svh, 720px);
+    --hero-banner-bottom: 32px;
+    --hero-copy-gap: 28px;
+  }
+}
+
 @media (max-width: 900px) {
   .home-page .hero:has(picture[data-mobile-asset]) .hero__image {
     object-position: center !important;

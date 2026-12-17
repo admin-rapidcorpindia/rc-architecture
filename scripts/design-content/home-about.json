@@ -44,6 +44,7 @@
     "id": "aboutPage",
     "set": {
       "heroEyebrow": "[since 2001]",
+      "clientsIntro": "Companies we have truly enjoyed and are proud to be working with.",
       "heroImage": {
         "_type": "image",
         "asset": { "_type": "reference", "_ref": "image-4f467980d0bc6f053b3b48ac80e1abc73ad30d8e-2880x1620-webp" },

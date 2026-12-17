@@ -55,7 +55,7 @@
 .serviceImages p { font-size: 1.0625rem; line-height: 1.45; margin: 0; }
 
 @media (max-width: 760px) {
-  .hero { height: 88svh; min-height: 490px; }
+  .hero { height: min(72svh, 680px); min-height: min(380px, 85svh); }
   .hero h1 { bottom: 54px; max-width: 8.6ch; font-size: clamp(3.25rem, 16vw, 4.6rem); line-height: .83; }
   .hero h1 span:first-child { text-align: left; }
   .intro { padding: 78px 20px 80px; background: inherit; }
@@ -71,6 +71,7 @@
   .servicesHeading h2 span { display: inline; }
   .serviceList { margin-top: 78px; }
   .service { display: block; padding: 0; }
+  :global(#main-content) .service[data-draw-rule="top"] { background-image: none; }
   .service + .service { margin-top: 78px; }
   .serviceMark { position: absolute; top: 4px; left: 0; font-size: 3.6rem; }
   .serviceIntro { display: block; padding: 0; }
@@ -78,13 +79,13 @@
   .serviceIntro p { font-size: .9375rem; line-height: 1.4; }
   .roundActions { margin-top: 26px; }
   .roundActions button { width: 34px; height: 34px; }
-  .serviceImages { margin-top: 78px; margin-left: -20px; width: calc(100% + 40px); }
-  .serviceImages .serviceSlide { width: calc((100vw - 20px) / 2); }
-  .serviceImage { aspect-ratio: 187/256; }
+  .serviceBody .serviceImages { margin: 60px 0 0; width: 100%; }
+  .serviceImages .serviceSlide { width: calc(100% - 16px); }
+  .serviceImage { aspect-ratio: 4/3; }
   .serviceImages h4 { font-size: 1rem; margin: 20px 0 12px; }
   .serviceImages p { font-size: .875rem; }
   .serviceCarousel { padding-bottom: 0; }
-  .serviceCarousel::after { margin: 70px 0 0; }
+  .serviceCarousel::after { content: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .processMark img { animation: none !important; }

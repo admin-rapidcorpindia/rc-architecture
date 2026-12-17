@@ -3,6 +3,7 @@
 import { useActionState, useEffect, useRef } from "react";
 import { submitContact, type FormState } from "@/app/actions";
 import { PillAction } from "@/components/ui/PillAction";
+import styles from "@/app/contact/contact.module.css";
 
 const initialState: FormState = { status: "idle", message: "" };
 
@@ -22,7 +23,12 @@ export function ContactForm({ className, messageClassName, motionItem = false }:
       <label>Phone number<input name="phone" type="tel" autoComplete="tel" placeholder="Enter phone number" maxLength={50} /></label>
       <label className={messageClassName}>Message<textarea name="message" placeholder="Enter your message..." maxLength={5000} required /></label>
       <label className="form-trap" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
-      <PillAction type="submit" arrow="diagonal" disabled={pending}>{pending ? "Sending…" : "Send message"}</PillAction>
+      <PillAction type="submit" arrow={false} disabled={pending}>
+        {pending ? "Sending…" : "Send message"}
+        <svg className={styles.submitArrow} aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M2 8h12m-5-5 5 5-5 5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </PillAction>
       <p className={`form-status form-status--${state.status}`} aria-live="polite">{state.message}</p>
     </form>
   );

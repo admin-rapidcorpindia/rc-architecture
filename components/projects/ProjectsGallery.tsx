@@ -5,10 +5,10 @@ import { PillAction } from "@/components/ui/PillAction";
 import { LoadMoreArrow } from "@/components/ui/LoadMoreArrow";
 import { ProjectCard, type ArchiveProject } from "./ProjectCard";
 import { ProjectList } from "./ProjectList";
+import { primaryProjectTag } from "./ProjectMeta";
 import styles from "@/app/projects/projects.module.css";
 
 type View = "image" | "list";
-type Filter = "All Projects" | "Architecture" | "Interior Design";
 const desktopQuery = "(min-width: 761px)";
 const isDesktop = () => window.matchMedia(desktopQuery).matches;
 const serverDesktop = () => false;
@@ -20,7 +20,7 @@ function subscribeToWidth(notify: () => void) {
 }
 
 export function ProjectsGallery({ projects, loadMoreLabel = "Load more" }: { projects: ArchiveProject[]; loadMoreLabel?: string }) {
-  const [layout, setLayout] = useState<{ view: View; filter: Filter }>({ view: "image", filter: "All Projects" });
+  const [layout, setLayout] = useState<{ view: View; filter: string }>({ view: "image", filter: "All Projects" });
   const [limit, setLimit] = useState<number | null>(null);
   const [pending, setPending] = useState<typeof layout | null>(null);
   const destination = useRef<(typeof layout & { limit: number | null }) | null>(null);
@@ -29,7 +29,14 @@ export function ProjectsGallery({ projects, loadMoreLabel = "Load more" }: { pro
   const anchor = useRef<{ slug: string; top: number } | null>(null);
   const enter = useRef(false);
   const desktop = useSyncExternalStore(subscribeToWidth, isDesktop, serverDesktop);
-  const filtered = useMemo(() => layout.filter === "All Projects" ? projects : projects.filter(project => project.type === layout.filter), [layout.filter, projects]);
+  const disciplines = useMemo(() => [...new Set(projects.map(project => project.type).filter(Boolean))], [projects]);
+  const useCategories = disciplines.length < 2;
+  const filters = useCategories
+    ? [...new Set(projects.map(project => primaryProjectTag(project.category)).filter(Boolean))]
+    : disciplines;
+  const filtered = useMemo(() => layout.filter === "All Projects" ? projects : projects.filter(project =>
+    (useCategories ? primaryProjectTag(project.category) : project.type) === layout.filter
+  ), [layout.filter, projects, useCategories]);
   const pageSize = layout.view === "list" || desktop ? 12 : 6;
   const visibleProjects = filtered.slice(0, Math.max(pageSize, limit ?? 0));
   const hasMore = visibleProjects.length < filtered.length;
@@ -112,7 +119,7 @@ export function ProjectsGallery({ projects, loadMoreLabel = "Load more" }: { pro
     };
   }, [layout, leaving]);
 
-  function change(nextView: View, nextFilter: Filter) {
+  function change(nextView: View, nextFilter: string) {
     if (nextView === view && nextFilter === filter) return;
     const nextSize = nextView === "list" || desktop ? 12 : 6;
     destination.current = {
@@ -140,9 +147,15 @@ export function ProjectsGallery({ projects, loadMoreLabel = "Load more" }: { pro
     <section className={styles.gallery} aria-label="Project archive">
       <div className={styles.controls} ref={controls}>
         <div className={styles.filters} aria-label="Filter projects">
-          {(["All Projects", "Architecture", "Interior Design"] as Filter[]).map((item) => (
+          {["All Projects", ...(useCategories ? [] : filters)].map((item) => (
             <button className={filter === item ? styles.activeFilter : ""} type="button" aria-pressed={filter === item} key={item} onClick={() => change(view, item)}>{item}</button>
           ))}
+          {useCategories && filters.length > 1 && (
+            <select aria-label="Filter projects by category" value={filter} onChange={event => change(view, event.target.value)}>
+              <option value="All Projects">Category</option>
+              {filters.map(item => <option key={item}>{item}</option>)}
+            </select>
+          )}
         </div>
         <div className={styles.viewToggle}>
           <span className={view === "image" ? styles.activeView : ""}>Image View</span>

@@ -123,7 +123,7 @@ export default async function AboutPage() {
                 {logo.website ? <a className={layout.logoLink} href={logo.website} target="_blank" rel="noopener noreferrer" aria-label={`${logo.imageAlt} website (opens in a new tab)`}>{image}</a> : image}
               </div>;
             })}
-            <div className={styles.clientMore} data-motion-item><Link href="/clients">View all clients →</Link></div>
+            <div className={styles.clientMore} data-motion-item><Link className={layout.clientDirectoryLink} href="/clients">View all clients<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M1 8h13M8 2l6 6-6 6" /></svg></Link></div>
           </div>}
         </div>
       </section>

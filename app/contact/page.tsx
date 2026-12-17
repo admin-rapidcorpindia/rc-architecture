@@ -2,7 +2,7 @@ import { CareersBanner } from "@/components/site/CareersBanner";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import { siteFooter, toDirectionsHref, toGoogleMapsEmbedHref, toTelephoneHref } from "@/content/site";
+import { defaultSiteData, siteFooter, toDirectionsHref, toGoogleMapsEmbedHref, toTelephoneHref } from "@/content/site";
 import { getSiteData } from "@/sanity/lib/site";
 import { isSanityConfigured } from "@/sanity/env";
 import { getSanityClient } from "@/sanity/lib/client";
@@ -65,7 +65,7 @@ export default async function ContactPage() {
             <div><small>{page?.emailLabel || "Email"}</small><p><a href={`mailto:${site.email}`}>{site.email}</a></p></div>
             <div className={styles.mainOffice}><small>{page?.mainOfficeLabel || "Main office (Bengaluru)"}</small><p>{site.address}</p><p><a href={mapLink} target="_blank" rel="noreferrer">Get directions on Google Maps</a></p></div>
           </div>
-          <OfficeMap src={mapEmbedUrl} />
+          <OfficeMap src={mapEmbedUrl} showBengaluruPreview={site.address.trim() === defaultSiteData.address} />
           <h3 data-motion-item>{page?.satelliteOfficesHeading || "Satellite offices"}</h3>
           <div className={styles.offices}>{satellites.map((office) => <article key={office.city} data-motion-item><span>{office.city}</span><div><p>{office.address}</p><p>T.: <a href={toTelephoneHref(office.phone)}>{office.phone}</a></p></div></article>)}</div>
           {site.socialLinks.length > 0 && <div className={styles.socials}><small>{page?.socialLabel || "Follow us"}</small><div>{site.socialLinks.map((social) => <a href={social.href} target="_blank" rel="noreferrer" aria-label={social.label} key={social.label}><SocialIcon label={social.label} fallback={social.shortLabel} /></a>)}</div></div>}

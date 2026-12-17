@@ -14,7 +14,7 @@ const nextConfig = {
   poweredByHeader: false,
   transpilePackages: ["@rc/website-feedback"],
   images: {
-    qualities: [70, 75],
+    qualities: [70, 75, 85],
     remotePatterns: [
       { protocol: "https", hostname: "cdn.sanity.io", pathname: "/images/**" },
       ...(process.env.CHISEL_ENABLED === "1" ? [

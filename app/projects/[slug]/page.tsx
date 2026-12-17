@@ -42,10 +42,10 @@ type CmsProjectDetail = {
   relatedProjects?: CmsProjectCard[];
 } | null;
 
-function normalizeRelated(projects: CmsProjectCard[] | undefined): PortfolioProject[] {
+function normalizeRelated(projects: (CmsProjectCard | null)[] | undefined): PortfolioProject[] {
   return (projects ?? []).flatMap((project, index) => {
-    if (!project.title || !project.slug || !project.imageUrl) return [];
-    const type = project.type === "Interior Design" ? "Interior Design" : "Architecture";
+    if (!project?.title || !project.slug || !project.imageUrl) return [];
+    const type = project.type?.trim() || "";
     return [{
       id: project._id || project.slug || index,
       slug: project.slug,
@@ -99,7 +99,7 @@ async function resolveProject(slug: string): Promise<{ project: ProjectDetail; r
     ),
   };
   const cmsRelated = normalizeRelated(cmsProject.relatedProjects);
-  return { project, related: cmsRelated.length ? cmsRelated : slug === "ge-digital" ? portfolioProjects : selectRelatedProjects(slug, portfolioProjects), seo: cmsProject.seo };
+  return { project, related: slug === "ge-digital" ? cmsRelated : selectRelatedProjects(slug, cmsRelated), seo: cmsProject.seo };
 }
 
 export function generateStaticParams() {

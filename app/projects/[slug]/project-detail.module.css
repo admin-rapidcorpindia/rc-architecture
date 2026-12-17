@@ -17,32 +17,37 @@
 .sectionCopy{margin-top:clamp(58px,6.67vw,115px);width:40.85%}.image-left .sectionCopy,.wide .sectionCopy{margin-left:auto}
 .gallery{overflow:hidden}
 .galleryViewport{position:relative}
-.galleryNext{background:var(--red);border:0;border-radius:50%;color:#fff;cursor:pointer;display:grid;height:38px;padding:0;place-items:center;position:absolute;right:10px;top:50%;transform:translateY(-50%);transition:opacity .2s,transform .2s;width:38px;z-index:2}
+.galleryArrow{background:var(--red);border:0;border-radius:50%;color:#fff;cursor:pointer;display:grid;height:38px;padding:0;place-items:center;position:absolute;top:50%;transform:translateY(-50%);transition:opacity .2s,transform .2s;width:38px;z-index:2}
+.galleryNext{right:10px}
+.galleryPrev{left:10px}
+.galleryPrev img{transform:rotate(180deg)}
+.galleryPrev:hover:not(:disabled){transform:translateY(-50%) translateX(-2px)}
 .galleryNext:hover:not(:disabled){transform:translateY(-50%) translateX(2px)}
-.galleryNext:disabled{cursor:default;opacity:.35}
-.galleryNext img{display:block;height:14px;width:16px}
-.galleryRail{display:flex;gap:20px;overflow-x:auto;overscroll-behavior-inline:contain;scroll-behavior:smooth;scroll-snap-type:x mandatory;scrollbar-width:none}
+.galleryArrow:disabled{cursor:default;opacity:.6}
+.galleryArrow img{display:block;height:14px;width:16px}
+.galleryRail{position:relative;display:flex;gap:20px;overflow-x:auto;overscroll-behavior-inline:contain;scroll-behavior:smooth;scroll-snap-type:x mandatory;scrollbar-width:none}
 .galleryRail::-webkit-scrollbar{display:none}
 .galleryRail>div{flex:0 0 auto;height:min(42vw,600px);position:relative;width:min(76vw,1100px)}
 .galleryRail>div{scroll-snap-align:start}
-.galleryRail>div:nth-child(n+2){width:min(23vw,340px)}
 .galleryIndicator{background:rgb(255 46 23 / 20%);height:1px;margin:clamp(60px,8.33vw,140px) auto 0;position:relative;width:min(410px,100%)}
 .galleryIndicator span{background:#ff2e17;display:block;height:2px;transition:transform .25s ease}
 @media(max-width:760px){
-  .hero{padding:108px 20px 80px}
-  .heroTitle{margin-top:25px}
+  .hero{padding:100px 20px 44px}
+  .heroTitle{margin-top:12px}
   .heroTitle p{font-size:.875rem;margin-bottom:16px}
   .heroTitle h1{font-size:3.5rem;line-height:1}
-  .heroImage{aspect-ratio:395/481;margin:37px -20px 0}
+  .heroImage{aspect-ratio:4/3;margin:24px -20px 0}
   .story{padding:0 20px 80px}
   .intro{display:block;margin-bottom:80px;padding-top:80px}
   .intro>div>h2,.sectionCopy h2{font-size:2rem;line-height:1;max-width:100%;margin-bottom:28px}.intro>div>h2{max-width:320px}
   .intro>div>p,.sectionCopy p{font-size:.875rem}
   .intro dl{margin-top:70px}.intro dl>div{grid-template-columns:60% 1fr}
   .section{margin-bottom:80px}.sectionImage{aspect-ratio:355/361}.sectionCopy{width:100%;margin:80px 0 0}
-  .galleryNext{height:36px;right:8px;width:36px}
+  .galleryArrow{height:36px;width:36px}
+  .galleryNext{right:8px}
+  .galleryPrev{left:8px}
   .galleryRail{gap:12px}
-  .galleryRail>div{height:270px;width:76vw}
-  .galleryRail>div:nth-child(n+2){width:60vw}
+  .galleryRail>div{height:auto;aspect-ratio:3/2;width:84vw}
   .galleryIndicator{margin-top:48px}
 }
+@media(prefers-reduced-motion:reduce){.galleryRail{scroll-behavior:auto}}

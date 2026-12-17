@@ -56,6 +56,7 @@ export function Header({ brandName, navigation, cta, theme = "dark" }: HeaderPro
   }, [menuOpen]);
 
   const safeNavigation = navigation.filter((item) => typeof item?.label === "string" && typeof item?.href === "string");
+  const ctaHref = cta.href === "/contact#contact-form" ? "/contact" : cta.href;
 
   return (
     <header className={`${styles.header} ${styles[theme]}`} data-site-header={theme} data-motion-item>
@@ -63,12 +64,12 @@ export function Header({ brandName, navigation, cta, theme = "dark" }: HeaderPro
       <nav className={styles.desktopNav} aria-label="Primary navigation">
         {safeNavigation.map((item) => <SiteNavLink key={`${item.label}-${item.href}`} href={item.href} label={item.label} />)}
       </nav>
-      <PillAction className={styles.cta} href={cta.href}>{cta.label}</PillAction>
+      <PillAction className={styles.cta} href={ctaHref}>{cta.label}</PillAction>
       <div className={`${styles.mobile} ${menuOpen ? styles.open : ""}`} ref={menuRef}>
         <button className={styles.trigger} ref={triggerRef} type="button" aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} aria-controls={menuId} onClick={() => setMenuOpen((open) => !open)}><span /><span /><span /></button>
         <nav className={styles.mobileNav} id={menuId} aria-label="Mobile navigation">
           {safeNavigation.map((item) => <SiteNavLink key={`${item.label}-${item.href}`} href={item.href} onClick={() => setMenuOpen(false)} label={item.label} />)}
-          <PillAction className={styles.mobileCta} href={cta.href} onClick={() => setMenuOpen(false)}>{cta.label}</PillAction>
+          <PillAction className={styles.mobileCta} href={ctaHref} onClick={() => setMenuOpen(false)}>{cta.label}</PillAction>
         </nav>
       </div>
     </header>

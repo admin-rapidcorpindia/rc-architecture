@@ -160,3 +160,8 @@
   .scrollCue svg { transition: none; }
   .scrollCue:is(:hover, :focus-visible) svg { transform: none; }
 }
+@media (max-width: 600px) {
+  .hero { padding-block: 108px 28px; }
+  .heroCopy h1 { margin-top: 28px; }
+  .heroImage { margin-top: 32px; aspect-ratio: 6 / 5; }
+}

@@ -130,7 +130,7 @@ export function FeaturedProjectsCarousel({ projects }: { projects: PortfolioProj
         if (slider.isEnd) slider.slideTo(0);
         else slider.slideNext();
       }}>
-        <span aria-hidden="true">→</span>
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8h12m-5-5 5 5-5 5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
       </button>
     </div>
   );

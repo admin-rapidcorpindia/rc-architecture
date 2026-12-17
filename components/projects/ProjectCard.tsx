@@ -4,7 +4,7 @@ import type { ProjectItem } from "@/content/home";
 import type { PortfolioProject } from "@/content/projects";
 import styles from "@/app/projects/projects.module.css";
 import relatedStyles from "./NextProjects.module.css";
-import { ProjectCategory, visibleProjectTags } from "./ProjectMeta";
+import { primaryProjectTag, ProjectCategory, visibleProjectTags } from "./ProjectMeta";
 import { ProjectImage } from "./ProjectImage";
 import { ResponsiveImage } from "@/components/ui/ResponsiveImage";
 import { legacyImage } from "@/lib/responsive-image";
@@ -17,7 +17,9 @@ type ProjectCardProps =
   | { project: ProjectItem; variant: "home"; eager?: boolean };
 
 export function ProjectCard(props: ProjectCardProps) {
-  const category = visibleProjectTags(props.project.category);
+  const category = props.variant === "home" || props.variant === "related"
+    ? visibleProjectTags(props.project.category)
+    : primaryProjectTag(props.project.category);
   if (props.variant === "home") {
     const { project } = props;
     return (

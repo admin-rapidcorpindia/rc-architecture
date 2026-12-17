@@ -12,3 +12,15 @@
 .phones{display:flex;flex-wrap:wrap;gap:8px 0}.phones a{white-space:nowrap}.phones a:not(:last-child){border-right:1px solid #ddd;margin-right:16px;padding-right:16px}.socials>div{align-items:center;gap:12px}.socials a{align-items:center;border:1px solid #ddd;border-radius:50%;display:inline-flex;height:40px;justify-content:center;width:40px}.socials a:focus-visible{outline:2px solid currentColor}
 @media(min-width:901px){.contactInfo{padding-top:clamp(110px,12.2vw,176px)}.contactInfo>.label{align-self:start;position:sticky;top:32px}.primaryDetails{grid-template-columns:max-content 1fr;column-gap:40px}.offices p,.primaryDetails p{font-size:.875rem}.form{gap:57px 30px}.intro>p{font-size:1rem}.officeImage{margin-top:72px}}
 @media(max-width:900px){.form{row-gap:40px}.form button{font-size:.875rem}.offices p,.primaryDetails,.infoIntro{font-size:.9375rem}.careers{padding-block:80px}}
+
+.map[data-office-preview]{background:center/cover no-repeat url("/images/contact/bengaluru-map.jpg")}
+.submitArrow{flex:none;transform:rotate(-45deg)}
+.form button:focus-visible .submitArrow{transform:none}
+@media(hover:hover){.form button:hover:not(:disabled) .submitArrow{transform:none}}
+@media(prefers-reduced-motion:no-preference){.submitArrow{transition:transform .22s cubic-bezier(.22,1,.36,1)}}
+@media(max-width:600px){
+  .hero{padding-block:104px 40px}
+  .intro>p{margin:16px 0 28px}
+  .officeImage{aspect-ratio:1.85}
+  .form{margin-top:36px;row-gap:28px}
+}

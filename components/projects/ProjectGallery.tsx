@@ -10,6 +10,7 @@ export function ProjectGallery({ images, title }: { images: ProjectDetail["galle
   const railRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [canNext, setCanNext] = useState(images.length > 1);
+  const [canPrev, setCanPrev] = useState(false);
 
   const updateIndex = useCallback(() => {
     const rail = railRef.current;
@@ -19,20 +20,19 @@ export function ProjectGallery({ images, title }: { images: ProjectDetail["galle
       ? Math.round((rail.scrollLeft / maximum) * (images.length - 1))
       : 0;
     setActiveIndex(nextIndex);
+    setCanPrev(rail.scrollLeft > 1);
     setCanNext(rail.scrollLeft < maximum - 1);
   }, [images.length]);
 
-  function moveNext() {
+  function move(direction: -1 | 1) {
     const rail = railRef.current;
     if (!rail) return;
 
     const slides = Array.from(rail.children) as HTMLElement[];
-    const current = slides.reduce((nearest, slide, index) =>
-      Math.abs(slide.offsetLeft - rail.scrollLeft) < Math.abs(slides[nearest].offsetLeft - rail.scrollLeft)
-        ? index
-        : nearest, 0);
-    const target = slides[Math.min(slides.length - 1, current + 1)];
-    rail.scrollTo({ left: target.offsetLeft, behavior: "smooth" });
+    const target = direction === 1
+      ? slides.find(slide => slide.offsetLeft > rail.scrollLeft + 1)
+      : slides.reverse().find(slide => slide.offsetLeft < rail.scrollLeft - 1);
+    if (target) rail.scrollTo({ left: target.offsetLeft });
   }
 
   useEffect(() => {
@@ -48,11 +48,16 @@ export function ProjectGallery({ images, title }: { images: ProjectDetail["galle
     <div className={styles.gallery} role="region" aria-label={`${title} image gallery`}>
       <div className={styles.galleryViewport}>
         <div className={styles.galleryRail} ref={railRef} onScroll={updateIndex} tabIndex={0}>
-          {images.map((image, index) => <div key={image.src + index} data-motion-image><ResponsiveImage image={image} fill sizes={index === 0 ? "(max-width: 760px) 76vw, min(76vw, 1100px)" : "(max-width: 760px) 60vw, min(23vw, 340px)"} /></div>)}
+          {images.map((image, index) => <div key={image.src + index} data-motion-image><ResponsiveImage image={image} fill quality={85} sizes="(max-width: 760px) 84vw, min(76vw, 1100px)" /></div>)}
         </div>
-        <button className={styles.galleryNext} type="button" disabled={!canNext} onClick={moveNext} aria-label={`Next ${title} image`}>
-          <Image src="/Arrow.svg" alt="" width={16} height={14} />
-        </button>
+        {images.length > 1 && <>
+          <button className={`${styles.galleryArrow} ${styles.galleryPrev}`} type="button" disabled={!canPrev} onClick={() => move(-1)} aria-label={`Previous ${title} image`}>
+            <Image src="/Arrow.svg" alt="" width={16} height={14} />
+          </button>
+          <button className={`${styles.galleryArrow} ${styles.galleryNext}`} type="button" disabled={!canNext} onClick={() => move(1)} aria-label={`Next ${title} image`}>
+            <Image src="/Arrow.svg" alt="" width={16} height={14} />
+          </button>
+        </>}
       </div>
       <div className={styles.galleryIndicator} aria-hidden="true">
         <span

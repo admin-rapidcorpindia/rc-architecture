@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "@/components/ui/SiteImage";
+import type { ServiceItem } from "@/content/services";
 import { A11y, Keyboard } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type SwiperCore from "swiper";
@@ -10,7 +11,7 @@ import styles from "./services.module.css";
 import "swiper/css";
 
 type ServiceCarouselProps = {
-  items: string[][];
+  items: ServiceItem[];
   label: string;
   description: string;
 };
@@ -26,8 +27,8 @@ export function ServiceCarousel({ items, label, description }: ServiceCarouselPr
     if (!carousel) return;
 
     const updateTrailingSpace = () => {
-      const viewportWidth = carousel.clientWidth + 20;
-      setTrailingSpace(Math.max(0, viewportWidth - Math.min(630, viewportWidth)));
+      const rail = swiper.current;
+      if (rail?.slides[0]) setTrailingSpace(Math.max(0, rail.el.clientWidth - rail.slides[0].offsetWidth));
     };
 
     updateTrailingSpace();
@@ -68,12 +69,12 @@ export function ServiceCarousel({ items, label, description }: ServiceCarouselPr
         a11y={{ containerMessage: `${label} services carousel` }}
         onSwiper={(instance) => { swiper.current = instance; }}
       >
-        {items.map(([title, copy, image], index) => (
+        {items.map(({ title, description: copy, imageUrl, imageAlt }, index) => (
           <SwiperSlide className={styles.serviceSlide} key={`${title}-${index}`}>
             <article data-card>
-              <div className={styles.serviceImage}><Image src={image} alt={title} fill sizes="(max-width: 760px) 100vw, 630px" /></div>
+              {imageUrl && <div className={styles.serviceImage}><Image src={imageUrl} alt={imageAlt || title} fill sizes="(max-width: 760px) calc(100vw - 56px), 630px" /></div>}
               <h4>{title}</h4>
-              <p>{copy}</p>
+              {copy && <p>{copy}</p>}
             </article>
           </SwiperSlide>
         ))}

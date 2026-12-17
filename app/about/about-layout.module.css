@@ -69,6 +69,14 @@
   aspect-ratio: auto;
 }
 
+.clientGrid .clientDirectoryLink {
+  display: inline-flex;
+  align-items: center;
+  gap: .6em;
+}
+
+.clientDirectoryLink svg { flex: none; }
+
 .directory {
   width: calc(100% + var(--section-label-column) + var(--section-gap));
   margin: 70px 0 0 calc(-1 * (var(--section-label-column) + var(--section-gap)));

@@ -120,7 +120,10 @@ export const projectBySlugQuery = defineQuery(`
       "imageData": @${responsiveImageProjection}
     },
     "seo": seo{title, description, "imageUrl": image.asset->url},
-    "relatedProjects": select($slug == "ge-digital" => *[_type == "project"] | order(year desc, title asc)${projectCardProjection}, relatedProjects[]->${projectCardProjection})
+    "relatedProjects": select($slug == "ge-digital" => *[_type == "project" && slug.current != $slug] | order(year desc, title asc)${projectCardProjection},
+      coalesce(relatedProjects[]->${projectCardProjection}, []) +
+        (*[_type == "project" && defined(title) && defined(slug.current) && defined(coverImage.asset->url) && slug.current != $slug] | order(year desc, title asc)[0...4]${projectCardProjection})
+    )
   }
 `);
 
@@ -143,7 +146,7 @@ export const servicesPageQuery = defineQuery(`
     heroTitle, "heroImageUrl": heroImage.asset->url, "heroImageAlt": heroImage.alt, "heroImageData": heroImage${responsiveImageProjection},
     "mobileHeroImageUrl": mobileHeroImage.asset->url, processEyebrow, processHeading, processSteps[]{number, title, subtitle, deliverables},
     servicesEyebrow, servicesHeading,
-    "services": services[]{mark, title, description, "items": items[]{title, description, "imageUrl": image.asset->url, "imageAlt": image.alt}},
+    "services": services[]{_key, mark, title, description, "items": items[]{_key, title, description, "imageUrl": image.asset->url, "imageAlt": image.alt}},
     "featuredProjects": featuredProjects[]->${projectCardProjection},
     "catalogue": select(count(featuredProjects) > 0 => [], *[_type == "project"] | order(title asc)${projectCardProjection}), seo
   }

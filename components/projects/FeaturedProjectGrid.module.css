@@ -55,6 +55,13 @@
   .grid :global(.project-card__title a) { width: clamp(34px, 2.778cqw, 71.11px); height: clamp(34px, 2.778cqw, 71.11px); }
   .grid :global(.project-card__arrow) { width: clamp(12px, .833cqw, 21.33px); height: clamp(12px, .833cqw, 21.33px); }
 }
+@media (min-width: 761px) and (max-width: 900px) {
+  .intro :global(.eyebrow) { position: static; margin: 0; }
+  .intro :global(.section-heading__body) { display: block; margin: 0; }
+  .intro :global(.section-heading h2) { display: block; margin: 24px 0; }
+  .intro :global(.section-heading__intro) { max-width: 32ch; }
+  .cta { margin-left: 0; }
+}
 @media (max-width: 760px) {
   .section { padding: 84px 20px 90px; }
   .intro :global(.eyebrow) { position: static; }

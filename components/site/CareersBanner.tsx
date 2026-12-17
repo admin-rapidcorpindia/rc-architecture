@@ -5,13 +5,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { PillAction } from "@/components/ui/PillAction";
 import styles from "./CareersBanner.module.css";
 
-const images = [
-  { src: "/images/about/team-event.png", alt: "RC Architecture team at an event" },
-  { src: "/images/about/team-lunch.png", alt: "RC Architecture team lunch" },
-  { src: "/images/about/team-outing.png", alt: "RC Architecture team outdoors" },
-];
-
-const aboutImages = [
+const photos = [
   { src: "/images/about/careers/balcony.webp", alt: "Three RC Architecture colleagues on a balcony", width: 841, height: 425 },
   { src: "/images/about/careers/event.webp", alt: "Team members at an indoor event", width: 405, height: 322 },
   { src: "/images/about/careers/lunch.webp", alt: "Team members gathered around a table for lunch", width: 627, height: 425 },
@@ -19,7 +13,7 @@ const aboutImages = [
   { src: "/images/about/careers/tug-of-war.webp", alt: "Colleagues playing tug-of-war on a field", width: 330, height: 425 },
 ];
 
-function photoStyle(photo: typeof aboutImages[number]): CSSProperties {
+function photoStyle(photo: typeof photos[number]): CSSProperties {
   return { "--photo-width": photo.width, aspectRatio: `${photo.width} / ${photo.height}` } as CSSProperties;
 }
 
@@ -80,7 +74,7 @@ function AboutTeamMarquee() {
   return <div className={styles.marqueeFrame}>
     <div ref={ref} className={`${styles.carousel} ${styles.marquee}`} role="region" aria-label="Life at RC Architecture" tabIndex={0} data-lenis-prevent-horizontal>
       <div className={styles.track}>{[0, 1].map((group) => (
-        <div className={styles.marqueeGroup} key={group} aria-hidden={group === 1 || undefined}>{aboutImages.map((photo) => (
+        <div className={styles.marqueeGroup} key={group} aria-hidden={group === 1 || undefined}>{photos.map((photo) => (
           <div className={styles.image} style={photoStyle(photo)} data-photo={photo.src} key={photo.src}>
             <Image src={photo.src} alt={group === 0 ? photo.alt : ""} fill sizes={`(min-width: 1440px) ${photo.width}px, ${Math.ceil(photo.width / 14.4)}vw`} />
           </div>
@@ -91,7 +85,6 @@ function AboutTeamMarquee() {
 }
 
 export function CareersBanner({ email, showAction = true, marquee = false }: { email: string; showAction?: boolean; marquee?: boolean }) {
-  const photos = marquee ? aboutImages : images;
   const carouselRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -115,8 +108,8 @@ export function CareersBanner({ email, showAction = true, marquee = false }: { e
       {marquee && <AboutTeamMarquee />}
       <div className={marquee ? styles.mobileGallery : styles.gallery}>
         <div ref={carouselRef} className={styles.carousel} role="region" aria-label="Life at RC Architecture" onScroll={updateIndex} tabIndex={0}>
-          <div className={styles.track}>{photos.map((image, i) => (
-            <div className={styles.image} key={image.src} style={marquee ? photoStyle(aboutImages[i]) : undefined} data-photo={image.src} data-careers-slide data-motion-image><Image src={image.src} alt={image.alt} fill sizes="(max-width: 900px) 78vw, 45vw" /></div>
+          <div className={styles.track}>{photos.map((image) => (
+            <div className={styles.image} key={image.src} style={photoStyle(image)} data-photo={image.src} data-careers-slide data-motion-image><Image src={image.src} alt={image.alt} fill sizes={`(max-width: 900px) ${Math.ceil(image.width * .0927)}vw, (min-width: 1440px) ${image.width}px, ${Math.ceil(image.width / 14.4)}vw`} /></div>
           ))}</div>
         </div>
         <button className={styles.next} type="button" aria-label="Next team photograph" onClick={() => {

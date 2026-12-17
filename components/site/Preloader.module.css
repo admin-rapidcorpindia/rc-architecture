@@ -5,13 +5,15 @@
 }
 
 .wrap {
+  --rc-total: 2370ms;
+  --rc-paper: #fafafa;
   position: fixed;
   inset: 0;
   z-index: 200;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  background: #fafafa;
+  background: var(--rc-paper);
   color: #202020;
   padding: clamp(18px, 1.6vw, 28px);
   animation: leave 340ms ease calc(var(--rc-total) - 340ms) forwards;
@@ -21,23 +23,12 @@
   display: none;
 }
 
-.top {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
+.count {
+  align-self: flex-end;
   font-family: var(--font-chivo-mono), monospace;
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-}
-
-.wordmark {
-  display: block;
-  width: clamp(104px, 8.4vw, 132px);
-  height: auto;
-}
-
-.count {
   counter-reset: progress var(--rc-count);
   animation: count 1780ms cubic-bezier(0.3, 0.1, 0.4, 1) 120ms forwards;
   font-variant-numeric: tabular-nums;
@@ -56,23 +47,31 @@
 
 .frame {
   display: grid;
-  place-items: center;
+  animation:
+    reveal 650ms cubic-bezier(0.22, 0.61, 0.36, 1) both,
+    close 360ms cubic-bezier(0.65, 0, 0.35, 1) calc(var(--rc-total) - 360ms) forwards;
 }
 
-.frame img {
+.slide {
   grid-area: 1 / 1;
+  display: grid;
+  place-items: center;
+  background: var(--rc-paper);
+}
+
+.slide:not(:first-child) {
+  opacity: 0;
+  animation: show 0s var(--rc-start) forwards;
+}
+
+.slide[data-decoded] { --rc-decoded: 1; }
+
+.slide img {
   width: auto;
   height: auto;
   max-height: clamp(190px, 34vh, 330px);
   max-width: min(64vw, 460px);
   object-fit: contain;
-  opacity: 0;
-  clip-path: polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%);
-  transform: scale(1.06);
-  animation:
-    reveal 650ms cubic-bezier(0.22, 0.61, 0.36, 1) forwards,
-    close 360ms cubic-bezier(0.65, 0, 0.35, 1) calc(var(--rc-total) - 360ms) forwards,
-    cycle var(--rc-hold, 170ms) linear calc(650ms + var(--rc-index, 0) * 170ms) both;
 }
 
 @keyframes count {
@@ -82,8 +81,12 @@
 }
 
 @keyframes reveal {
+  from {
+    clip-path: inset(100% 0 0);
+    transform: scale(1.06);
+  }
   to {
-    clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+    clip-path: inset(0);
     transform: scale(1);
   }
 }
@@ -97,17 +100,8 @@
   }
 }
 
-@keyframes cycle {
-  0% {
-    opacity: 0;
-  }
-  6%,
-  94% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-  }
+@keyframes show {
+  to { opacity: var(--rc-decoded, 0); }
 }
 
 @keyframes leave {

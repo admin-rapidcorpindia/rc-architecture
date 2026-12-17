@@ -33,7 +33,8 @@ Projects/
 | `project-avalahalli.jpg` | 452×350 | GE Digital gallery and homepage | New gallery master at 2400 px |
 | `project-bale-county.jpg` | 474×350 | Homepage/project fallback cards | New card master at 1600 px |
 | `lab-sustainable.jpg`, `lab-minimalism.jpg` | 335×220 | Homepage article cards | New card masters at 1600 px |
-| `lab-social.jpg`, `lab-design-build.jpg` | 335×360 | Homepage article/gallery cards | New card masters at 1600 px |
+| `lab-social.jpg` | 335×360 | Homepage article/gallery cards | New card master at 1600 px |
+| `lab-design-build.jpg` | 1080×1350 | Homepage and blog article cards | Clean original from the supplied Homepage (Desktop) design PDF; no baked-in navigation |
 
 ## Review status
 

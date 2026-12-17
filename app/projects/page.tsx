@@ -57,7 +57,7 @@ type CmsResponse = {
 function normalizeProjects(projects: CmsProject[] | undefined): ArchiveProject[] {
   return (projects ?? []).flatMap((project, index) => {
     if (!project.title || !project.slug || !project.imageUrl) return [];
-    const type = project.type === "Interior Design" ? "Interior Design" : "Architecture";
+    const type = project.type?.trim() || "";
     return [{
       id: project._id ?? project.slug ?? index,
       slug: project.slug,
@@ -109,7 +109,7 @@ export default async function ProjectsPage() {
         <Header brandName={site.brandName} navigation={navigation} cta={cta} theme="light" />
         <div className={styles.featuredIntro} data-motion-item>
           <h1>{page?.featuredHeading || "Featured\nWork"}</h1>
-          <div><p>{page?.featuredIntro || "Explore our services and see how we bring creativity and expertise to every project."}</p><small>{page?.featuredYearRange || "1999–2023"}</small></div>
+          <div><p>{page?.featuredIntro || "Explore our services and see how we bring creativity and expertise to every project."}</p><small>{page?.featuredYearRange || "1996–2026"}</small></div>
         </div>
         <div data-motion-item><FeaturedProjectsCarousel projects={featured} /></div>
       </section>

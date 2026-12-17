@@ -5,7 +5,7 @@ export type PortfolioProject = ProjectItem & {
   slug: string;
   featuredTitle?: string;
   location: string;
-  type: "Architecture" | "Interior Design";
+  type: string;
 };
 
 export function slugifyProjectTitle(title: string) {
@@ -51,6 +51,11 @@ export const portfolioProjects: PortfolioProject[] = Array.from({ length: 24 }, 
   };
 });
 
-export function selectRelatedProjects(slug: string, projects: PortfolioProject[], limit = 6) {
-  return projects.filter((project) => project.slug !== slug).slice(0, limit);
+export function selectRelatedProjects(slug: string, projects: PortfolioProject[]) {
+  const seen = new Set([slug]);
+  return projects.filter(project => {
+    if (seen.has(project.slug)) return false;
+    seen.add(project.slug);
+    return true;
+  }).slice(0, 4);
 }

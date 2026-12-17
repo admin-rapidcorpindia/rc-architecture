@@ -1,15 +1,17 @@
 import Link from "next/link";
 import { useState } from "react";
+import { createPortal } from "react-dom";
 import type { PortfolioProject } from "@/content/projects";
 import { ResponsiveImage } from "@/components/ui/ResponsiveImage";
 import { legacyImage } from "@/lib/responsive-image";
-import { ProjectCategory, visibleProjectTags } from "./ProjectMeta";
+import { primaryProjectTag, ProjectCategory } from "./ProjectMeta";
 import styles from "@/app/projects/projects.module.css";
 
 function ProjectPreview({ project }: { project: PortfolioProject | null }) {
   const [shown, setShown] = useState<PortfolioProject | null>(null);
   const pending = project !== shown ? project : null;
-  return (
+  if (!project && !shown) return null;
+  return createPortal(
     <div className={`${styles.hoverReveal} ${project && shown ? styles.hoverRevealVisible : ""}`} aria-hidden="true" data-no-image-wipe>
       {[shown, pending].map(item => item && (
         <ResponsiveImage
@@ -24,7 +26,8 @@ function ProjectPreview({ project }: { project: PortfolioProject | null }) {
           }}
         />
       ))}
-    </div>
+    </div>,
+    document.body,
   );
 }
 
@@ -53,7 +56,7 @@ export function ProjectList({ projects }: { projects: PortfolioProject[] }) {
             onBlur={() => setFocused(null)}
           >
             <span><span>{project.title}</span></span>
-            <span><ProjectCategory category={visibleProjectTags(project.category)} /></span>
+            <span><ProjectCategory category={primaryProjectTag(project.category)} /></span>
             <span><span>{project.location}</span></span>
             <span><span>{project.year}</span></span>
           </Link>

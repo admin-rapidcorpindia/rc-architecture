@@ -96,11 +96,11 @@
 
 @media (max-width: 760px) {
   .page { padding-top: 76px; }
-  .articleHeader { padding: 45px 20px 60px; }
-  .breadcrumb { font-size: .875rem; margin-bottom: 25px; }
+  .articleHeader { padding: 26px 20px 32px; }
+  .breadcrumb { font-size: .875rem; margin-bottom: 16px; }
   .articleHeader h1 { font-size: 2.75rem; }
-  .articleHeader time { font-size: .875rem; margin: 20px 0 32px; }
-  .heroImage { aspect-ratio: auto; height: 250px; margin-inline: -20px; }
+  .articleHeader time { font-size: .875rem; margin: 14px 0 20px; }
+  .heroImage { aspect-ratio: 16 / 9; max-height: 220px; margin-inline: -20px; }
   .articleBody { padding: 70px 20px 90px; }
   .articleBody section + section { margin-top: 45px; }
   .articleBody h2 { font-size: 1.55rem; }
