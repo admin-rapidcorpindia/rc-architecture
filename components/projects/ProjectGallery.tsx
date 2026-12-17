@@ -3,7 +3,7 @@
 import Image from "@/components/ui/SiteImage";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ProjectDetail } from "@/content/projectDetails";
-import { ResponsiveImage } from "@/components/ui/ResponsiveImage";
+import { ProjectImage } from "@/components/projects/ProjectImage";
 import styles from "@/app/projects/[slug]/project-detail.module.css";
 
 export function ProjectGallery({ images, title }: { images: ProjectDetail["gallery"]; title: string }) {
@@ -48,7 +48,17 @@ export function ProjectGallery({ images, title }: { images: ProjectDetail["galle
     <div className={styles.gallery} role="region" aria-label={`${title} image gallery`}>
       <div className={styles.galleryViewport}>
         <div className={styles.galleryRail} ref={railRef} onScroll={updateIndex} tabIndex={0}>
-          {images.map((image, index) => <div key={image.src + index} data-motion-image><ResponsiveImage image={image} fill quality={85} sizes="(max-width: 760px) 84vw, min(76vw, 1100px)" /></div>)}
+          {images.map((image, index) => <div key={image.src + index} data-motion-image><ProjectImage
+            image={image}
+            aspectRatio={11 / 6}
+            mobileAspectRatio={3 / 2}
+            mobileSizes="84vw"
+            showPlaceholder={false}
+            fill
+            quality={85}
+            loading="eager"
+            sizes="(max-width: 760px) 84vw, min(76vw, 1100px)"
+          /></div>)}
         </div>
         {images.length > 1 && <>
           <button className={`${styles.galleryArrow} ${styles.galleryPrev}`} type="button" disabled={!canPrev} onClick={() => move(-1)} aria-label={`Previous ${title} image`}>
