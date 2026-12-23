@@ -16,6 +16,7 @@ import { homePageQuery } from "@/sanity/lib/queries";
 import { getSiteData } from "@/sanity/lib/site";
 import { getSingletonMetadata } from "@/sanity/lib/metadata";
 import { resolveImage, type CmsResponsiveImage } from "@/lib/responsive-image";
+import { normalizeSpaceLabName } from "@/lib/space-lab-name";
 import "./home-design.css";
 
 export function generateMetadata() {
@@ -61,7 +62,13 @@ function resolveContent(data: CmsResponse, site: SiteData): HomeContent {
     about: { ...fallbackHomeContent.about, ...omitNullish(home?.about), cta: { ...fallbackHomeContent.about.cta, ...omitNullish(home?.about?.cta) }, ideologies: home?.about?.ideologies?.length ? home.about.ideologies : fallbackHomeContent.about.ideologies },
     services: { ...fallbackHomeContent.services, ...omitNullish(home?.services), cta: { ...fallbackHomeContent.services.cta, ...omitNullish(home?.services?.cta) }, items: home?.services?.items?.length ? home.services.items : fallbackHomeContent.services.items },
     projects: { ...fallbackHomeContent.projects, ...omitNullish(home?.projects), cta: { ...fallbackHomeContent.projects.cta, ...omitNullish(home?.projects?.cta) }, items: home?.projects?.items?.length ? home.projects.items : featured },
-    labs: { ...fallbackHomeContent.labs, ...omitNullish(home?.labs), cta: labsCta, articles: home?.labs?.articles?.length ? home.labs.articles : fallbackHomeContent.labs.articles },
+    labs: {
+      ...fallbackHomeContent.labs,
+      ...omitNullish(home?.labs),
+      eyebrow: normalizeSpaceLabName(home?.labs?.eyebrow || fallbackHomeContent.labs.eyebrow),
+      cta: labsCta,
+      articles: home?.labs?.articles?.length ? home.labs.articles : fallbackHomeContent.labs.articles,
+    },
     contact: site.contact,
     newsletter: site.newsletter,
     footer: siteFooter(site),

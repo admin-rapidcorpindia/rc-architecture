@@ -6,7 +6,7 @@ export const blogPage = defineType({
   fields: [
     defineField({ name: "heroTitle", type: "text", rows: 2, group: "hero", initialValue: "In the\nSpotlight", validation: (r) => r.required() }),
     defineField({ name: "heroIntro", type: "text", rows: 3, group: "hero" }),
-    defineField({ name: "primaryTabLabel", type: "string", group: "listing", initialValue: "Space Labs" }),
+    defineField({ name: "primaryTabLabel", type: "string", group: "listing", initialValue: "Space Lab" }),
     defineField({ name: "secondaryTabLabel", type: "string", group: "listing", initialValue: "Space Making" }),
     defineField({ name: "featuredPosts", type: "array", group: "listing", description: "Optional lead posts in manual order. The remaining published posts follow, newest first.", of: [defineArrayMember({ type: "reference", to: [{ type: "blogPost" }] })], validation: (r) => r.unique() }),
     defineField({ name: "featuredProjects", type: "array", group: "projects", of: [defineArrayMember({ type: "reference", to: [{ type: "project" }] })], validation: (r) => r.max(6).unique() }),

@@ -12,6 +12,11 @@ test("global navigation has unique, routable links", () => {
   }
 });
 
+test("global navigation uses the Space Lab brand name", () => {
+  const spaceLabLink = site.navigation.find((item) => /space/i.test(item.label));
+  assert.equal(spaceLabLink?.label, "Space Lab & Space Making");
+});
+
 test("global contact data is usable", () => {
   assert.match(site.email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/);
   assert.match(site.phone, /^\+?[\d\s()-]+$/);

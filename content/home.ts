@@ -56,7 +56,7 @@ export const fallbackHomeContent: HomeContent = {
     items: [],
   },
   labs: {
-    eyebrow: "Space labs", intro: "Explore our services and see how we bring creativity and expertise to every project.", cta: { label: "View all", href: "/blog" },
+    eyebrow: "Space Lab", intro: "Explore our services and see how we bring creativity and expertise to every project.", cta: { label: "View all", href: "/blog" },
     articles: [
       { category: "Contemporary Architecture", title: "Designing For Tomorrow: How Sustainable Architecture Shapes The Future", href: "/blogs/designing-for-tomorrow", imageUrl: "/images/home/lab-sustainable.jpg", imageAlt: "Curved contemporary architecture" },
       { category: "Interior Design", title: "Beyond Aesthetics: The Role Of Architecture In Social Impact And Community Building", href: "/blogs/architecture-and-social-impact", imageUrl: "/images/home/lab-social.jpg", imageAlt: "Designers collaborating in a studio" },

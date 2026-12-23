@@ -11,7 +11,7 @@ export const homePage = defineType({
     { name: "about", title: "About" },
     { name: "services", title: "Services" },
     { name: "projects", title: "Projects" },
-    { name: "labs", title: "Space Labs" },
+    { name: "labs", title: "Space Lab" },
     { name: "seo", title: "SEO" },
   ],
   fields: [
@@ -81,7 +81,7 @@ export const homePage = defineType({
       ],
     }),
     defineField({
-      name: "labs", title: "Space Labs section", type: "object", group: "labs",
+      name: "labs", title: "Space Lab section", type: "object", group: "labs",
       fields: [
         defineField({ name: "eyebrow", type: "string" }), defineField({ name: "intro", type: "text", rows: 3 }),
         defineField({ name: "cta", title: "Button", type: "object", fields: [defineField({ name: "label", type: "string" }), defineField({ name: "href", title: "Link", type: "string" })] }),

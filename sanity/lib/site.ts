@@ -4,6 +4,7 @@ import { getSanityClient } from "@/sanity/lib/client";
 import { reportSanityError } from "./errors";
 import { siteSettingsQuery } from "./queries";
 import { urlFor } from "./image";
+import { normalizeSpaceLabName } from "@/lib/space-lab-name";
 
 type CmsSiteData = Partial<Omit<SiteData, "footer" | "contact" | "newsletter">> & {
   footer?: Partial<SiteData["footer"]>;
@@ -32,7 +33,10 @@ export async function getSiteData(): Promise<SiteData> {
 
     const contact = data.contact;
     const newsletter = data.newsletter;
-    const navigation = data.navigation?.filter(validSiteLink) || [];
+    const navigation = (data.navigation?.filter(validSiteLink) || []).map((item) => ({
+      ...item,
+      label: normalizeSpaceLabName(item.label),
+    }));
 
     return {
       ...defaultSiteData,

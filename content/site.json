@@ -2,7 +2,7 @@
   "brandName": "RC Architecture",
   "navigation": [
     { "label": "Projects", "href": "/projects" },
-    { "label": "Space Labs & Space Making", "href": "/blogs" },
+    { "label": "Space Lab & Space Making", "href": "/blogs" },
     { "label": "About", "href": "/about" },
     { "label": "Services", "href": "/services" },
     { "label": "Clients", "href": "/clients" },

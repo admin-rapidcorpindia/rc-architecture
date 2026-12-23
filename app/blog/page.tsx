@@ -12,11 +12,12 @@ import { isSanityConfigured } from "@/sanity/env";
 import { getSanityClient } from "@/sanity/lib/client";
 import { blogPageQuery } from "@/sanity/lib/queries";
 import { getSingletonMetadata } from "@/sanity/lib/metadata";
+import { normalizeSpaceLabName } from "@/lib/space-lab-name";
 import styles from "./blog.module.css";
 
 export function generateMetadata() {
   return getSingletonMetadata("blogPage", {
-    title: "Space Labs — RC Architecture",
+    title: "Space Lab — RC Architecture",
     description: "Ideas, industry trends, and behind-the-scenes perspectives from RC Architecture.",
   });
 }
@@ -65,9 +66,9 @@ export default async function BlogPage() {
     }];
   });
   return <main className={styles.page}>
-    <section className={styles.hero} data-motion-group="hero"><Header brandName={site.brandName} navigation={site.navigation} cta={site.cta} theme="light" /><h1 data-motion-item>{(page?.heroTitle || "In the\nSpotlight").split("\n").map((line, index) => <span key={`${index}-${line}`}>{index > 0 && <br />}{line}</span>)}</h1><p data-motion-item>{page?.heroIntro || "Working across design, research, technology and culture, Spacelab explores ideas through experimentation, collaboration and making, transforming questions into possibilities."}</p></section>
+    <section className={styles.hero} data-motion-group="hero"><Header brandName={site.brandName} navigation={site.navigation} cta={site.cta} theme="light" /><h1 data-motion-item>{(page?.heroTitle || "In the\nSpotlight").split("\n").map((line, index) => <span key={`${index}-${line}`}>{index > 0 && <br />}{line}</span>)}</h1><p data-motion-item>{normalizeSpaceLabName(page?.heroIntro || "Working across design, research, technology and culture, Space Lab explores ideas through experimentation, collaboration and making, transforming questions into possibilities.")}</p></section>
     <div className={styles.listingSurface}>
-      <section className={styles.posts} data-motion-group="section"><div data-motion-item><BlogCategoryToggle articles={articles} primaryLabel={page?.primaryTabLabel || "Space Labs"} secondaryLabel={page?.secondaryTabLabel || "Space Making"} tabsClassName={styles.tabs} emptyClassName={styles.empty} viewAllClassName={styles.viewAll} /></div></section>
+      <section className={styles.posts} data-motion-group="section"><div data-motion-item><BlogCategoryToggle articles={articles} primaryLabel={normalizeSpaceLabName(page?.primaryTabLabel || "Space Lab")} secondaryLabel={page?.secondaryTabLabel || "Space Making"} tabsClassName={styles.tabs} emptyClassName={styles.empty} viewAllClassName={styles.viewAll} /></div></section>
       <FeaturedProjectGrid projects={hasFeaturedSelection ? cmsProjects.slice(0, 4) : getFeaturedProjectSelection(cmsProjects)} />
     </div>
     <ContactSection content={site.contact} />
