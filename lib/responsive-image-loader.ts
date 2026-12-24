@@ -3,6 +3,17 @@ import type { ResponsiveImage } from "./responsive-image";
 
 const SANITY_IMAGE_HOST = "cdn.sanity.io";
 
+export function croppedHotspot({ crop, hotspot }: ResponsiveImage) {
+  if (!hotspot) return undefined;
+  if (!crop) return hotspot;
+  const normalize = (point: number, start: number, end: number) =>
+    Math.min(1, Math.max(0, (point - start) / Math.max(1 - start - end, Number.EPSILON)));
+  return {
+    x: normalize(hotspot.x, crop.left, crop.right),
+    y: normalize(hotspot.y, crop.top, crop.bottom),
+  };
+}
+
 function cropBounds(image: ResponsiveImage) {
   if (!image.width || !image.height) return undefined;
   const crop = image.crop || { top: 0, bottom: 0, left: 0, right: 0 };
@@ -10,7 +21,7 @@ function cropBounds(image: ResponsiveImage) {
   const top = Math.round(image.height * crop.top);
   const width = Math.max(1, Math.round(image.width * (1 - crop.left - crop.right)));
   const height = Math.max(1, Math.round(image.height * (1 - crop.top - crop.bottom)));
-  return { left, top, width, height, crop };
+  return { left, top, width, height };
 }
 
 export function responsiveImageLoader(image: ResponsiveImage, aspectRatio?: number) {
@@ -30,12 +41,11 @@ export function responsiveImageLoader(image: ResponsiveImage, aspectRatio?: numb
     if (aspectRatio) {
       url.searchParams.set("h", String(Math.max(1, Math.round(outputWidth / aspectRatio))));
       url.searchParams.set("fit", "crop");
-      if (image.hotspot && bounds) {
-        const x = (image.hotspot.x - bounds.crop.left) / (1 - bounds.crop.left - bounds.crop.right);
-        const y = (image.hotspot.y - bounds.crop.top) / (1 - bounds.crop.top - bounds.crop.bottom);
+      const hotspot = bounds && croppedHotspot(image);
+      if (hotspot) {
         url.searchParams.set("crop", "focalpoint");
-        url.searchParams.set("fp-x", String(Math.min(1, Math.max(0, x))));
-        url.searchParams.set("fp-y", String(Math.min(1, Math.max(0, y))));
+        url.searchParams.set("fp-x", String(hotspot.x));
+        url.searchParams.set("fp-y", String(hotspot.y));
       } else {
         url.searchParams.set("crop", "center");
       }

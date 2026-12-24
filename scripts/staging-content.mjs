@@ -24,7 +24,12 @@ for (const { url, width, height } of JSON.parse(await readFile("scripts/design-a
 }
 for (const file of (await readdir("scripts/design-content")).filter(file => file.endsWith(".json")).sort()) {
   for (const change of JSON.parse(await readFile(`scripts/design-content/${file}`, "utf8"))) {
-    const entries = Object.entries(change.set).map(([path, value]) => [parsePath(path), value]);
+    const current = docs.find(doc => doc._id === change.id);
+    const defaults = Object.entries(change.defaults ?? {}).filter(([field]) => {
+      const value = current?.[field];
+      return value == null || (Array.isArray(value) && value.length === 0);
+    });
+    const entries = [...defaults, ...Object.entries(change.set)].map(([path, value]) => [parsePath(path), value]);
     docs = applyInCollection(docs, patch(change.id, entries.map(([path, value]) => at(path, set(value)))));
     const doc = docs.find(doc => doc._id === change.id);
     for (const [path, value] of entries) {

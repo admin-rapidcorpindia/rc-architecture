@@ -45,16 +45,9 @@
     "set": {
       "heroEyebrow": "[since 2001]",
       "clientsIntro": "Companies we have truly enjoyed and are proud to be working with.",
-      "heroImage": {
-        "_type": "image",
-        "asset": { "_type": "reference", "_ref": "image-4f467980d0bc6f053b3b48ac80e1abc73ad30d8e-2880x1620-webp" },
-        "alt": "Illuminated glass office façade at night",
-        "hotspot": { "_type": "sanity.imageHotspot", "x": 0.42, "y": 0.5, "width": 0.3, "height": 1 }
-      },
       "introHeading": "We’re a studio built on clarity,\ncare, and long-term thinking.\nDesigning and managing homes\nthat hold up over time.",
       "philosophyEyebrow": "Our ideologies",
       "philosophyHeading": "Our Philosophy\n& Ideologies",
-      "awardsHeading": "Awards &\nRecognitions",
       "valuesHeading": "Our Team Values\nDiscipline & Principles",
       "values[_key==\"open\"].title": "Open & Welcoming",
       "values[_key==\"empathy\"].title": "Empathy & Kindness",
@@ -83,7 +76,9 @@
           "description": "Value for money, for design, for the client, for the environment. We understand the importance of economy and how to stretch it.",
           "title": "Economy"
         }
-      ],
+      ]
+    },
+    "defaults": {
       "introImages": [
         {
           "_key": "office",

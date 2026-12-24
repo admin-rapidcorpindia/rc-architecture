@@ -131,12 +131,12 @@ export const aboutPageQuery = defineQuery(`
   coalesce(*[_id == "aboutPage"][0], *[_type == "aboutPage"] | order(_updatedAt desc)[0]){
     heroTitle, heroEyebrow, "heroImageUrl": heroImage.asset->url, "heroImageAlt": heroImage.alt, "heroImageData": heroImage${responsiveImageProjection},
     introEyebrow, introHeading, introParagraphs,
-    "introImages": introImages[]{"imageUrl": asset->url, "imageAlt": alt},
+    "introImages": introImages[]${responsiveImageProjection},
     stats[]{label, value}, philosophyEyebrow, philosophyHeading, philosophyIntro,
     principles[]{title, description}, clientsEyebrow, clientsHeading, clientsIntro,
     "clientLogos": clientLogos[]{"imageUrl": asset->url, "imageAlt": alt, website},
-    peopleEyebrow, peopleHeading, "people": people[]{_key, name, role, "imageUrl": image.asset->url, "imageAlt": image.alt, "directoryPortraitUrl": directoryPortrait.asset->url, "directoryPortraitAlt": directoryPortrait.alt},
-    awardsEyebrow, awardsHeading, awardsIntro, awards[]{project, award, year},
+    peopleEyebrow, peopleHeading, people[]{_key, name, role, image${responsiveImageProjection}, directoryPortrait${responsiveImageProjection}},
+    awardsEyebrow, awardsHeading, awardsIntro, awards[]{_key, project, award, year},
     careersEyebrow, valuesHeading, valuesIntro, values[]{icon, title, description}, seo
   }
 `);

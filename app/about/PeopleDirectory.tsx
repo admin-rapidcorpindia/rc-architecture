@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import Image from "@/components/ui/SiteImage";
+import { ResponsiveImage } from "@/components/ui/ResponsiveImage";
+import type { ResponsiveImage as ImageData } from "@/lib/responsive-image";
 import layout from "./about-layout.module.css";
 import styles from "./PeopleDirectory.module.css";
 
@@ -9,8 +10,7 @@ export type DirectoryPerson = {
   _key?: string;
   name?: string;
   role?: string;
-  directoryPortraitUrl?: string;
-  directoryPortraitAlt?: string;
+  directoryPortrait?: ImageData;
 };
 
 export function PeopleDirectory({ people }: { people: DirectoryPerson[] }) {
@@ -64,8 +64,8 @@ export function PeopleDirectory({ people }: { people: DirectoryPerson[] }) {
       <figure className={styles.preview} id={id} hidden={!person}>
         {person && <>
           <span aria-hidden="true" className={styles.centerName}>{person.name}</span>
-          {person.directoryPortraitUrl
-            ? <Image src={person.directoryPortraitUrl} alt={person.directoryPortraitAlt || ""} width={456} height={478} sizes="(max-width: 1800px) 16vw, 288px" className={styles.portrait} />
+          {person.directoryPortrait
+            ? <ResponsiveImage image={person.directoryPortrait} width={456} height={478} sizes="(max-width: 1800px) 16vw, 288px" className={styles.portrait} />
             : <svg className={styles.portrait} viewBox="0 0 228 239" role="img" aria-label="No portrait available">
                 <rect width="228" height="239" fill="#efefed" />
                 <circle cx="114" cy="88" r="35" fill="#c5c5c1" />

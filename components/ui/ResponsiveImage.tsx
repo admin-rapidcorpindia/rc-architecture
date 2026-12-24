@@ -3,7 +3,7 @@
 import type { ImageProps } from "next/image";
 import Image from "./SiteImage";
 import type { ResponsiveImage as ResponsiveImageData } from "@/lib/responsive-image";
-import { responsiveImageLoader } from "@/lib/responsive-image-loader";
+import { croppedHotspot, responsiveImageLoader } from "@/lib/responsive-image-loader";
 
 type Props = Omit<ImageProps, "src" | "alt" | "placeholder" | "blurDataURL" | "loader"> & {
   image: ResponsiveImageData;
@@ -13,8 +13,9 @@ type Props = Omit<ImageProps, "src" | "alt" | "placeholder" | "blurDataURL" | "l
 
 export function ResponsiveImage({ image, aspectRatio, showPlaceholder = true, style, ...props }: Props) {
   const loader = responsiveImageLoader(image, aspectRatio);
-  const objectPosition = image.hotspot
-    ? `${Math.round(image.hotspot.x * 100)}% ${Math.round(image.hotspot.y * 100)}%`
+  const hotspot = loader && image.width && image.height ? croppedHotspot(image) : image.hotspot;
+  const objectPosition = hotspot
+    ? `${Math.round(hotspot.x * 100)}% ${Math.round(hotspot.y * 100)}%`
     : undefined;
 
   return (

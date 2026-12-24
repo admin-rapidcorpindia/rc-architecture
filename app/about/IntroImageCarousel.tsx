@@ -1,16 +1,12 @@
 "use client";
 
-import Image from "@/components/ui/SiteImage";
+import { ResponsiveImage } from "@/components/ui/ResponsiveImage";
+import type { ResponsiveImage as ImageData } from "@/lib/responsive-image";
 import { useRef, useState } from "react";
 import styles from "./about.module.css";
 
-type CarouselImage = {
-  imageUrl?: string;
-  imageAlt?: string;
-};
-
 type IntroImageCarouselProps = {
-  images: CarouselImage[];
+  images: ImageData[];
 };
 
 export function IntroImageCarousel({ images }: IntroImageCarouselProps) {
@@ -42,10 +38,9 @@ export function IntroImageCarousel({ images }: IntroImageCarouselProps) {
     <div className={styles.introCarousel} aria-label="Studio images">
       <div ref={trackRef} className={styles.introCarouselTrack} onScroll={updateIndex}>
         {images.map((image, index) => (
-          <div className={styles.introCarouselSlide} data-motion-image key={`${image.imageUrl}-${index}`}>
-            <Image
-              src={image.imageUrl || ""}
-              alt={image.imageAlt || "RC Architecture studio project"}
+          <div className={styles.introCarouselSlide} data-motion-image key={`${image.src}-${index}`}>
+            <ResponsiveImage
+              image={image}
               fill
               sizes="86vw"
             />

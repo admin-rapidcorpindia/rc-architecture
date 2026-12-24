@@ -45,17 +45,17 @@ const awards = [
 ];
 
 export default async function AboutPage() {
-  type AboutData = { heroTitle?: string; heroEyebrow?: string; heroImageUrl?: string; heroImageAlt?: string; heroImageData?: CmsResponsiveImage; introEyebrow?: string; introHeading?: string; introParagraphs?: string[]; introImages?: { imageUrl?: string; imageAlt?: string }[]; stats?: { label?: string; value?: string }[]; philosophyEyebrow?: string; philosophyHeading?: string; philosophyIntro?: string; principles?: { title?: string; description?: string }[]; clientsEyebrow?: string; clientsHeading?: string; clientsIntro?: string; clientLogos?: { imageUrl?: string; imageAlt?: string; website?: string }[]; peopleEyebrow?: string; peopleHeading?: string; people?: (DirectoryPerson & { imageUrl?: string; imageAlt?: string })[]; awardsEyebrow?: string; awardsHeading?: string; awardsIntro?: string; awards?: { project?: string; award?: string; year?: string }[]; careersEyebrow?: string; valuesHeading?: string; valuesIntro?: string; values?: { icon?: string; title?: string; description?: string }[] } | null;
+  type AboutData = { heroTitle?: string; heroEyebrow?: string; heroImageUrl?: string; heroImageAlt?: string; heroImageData?: CmsResponsiveImage; introEyebrow?: string; introHeading?: string; introParagraphs?: string[]; introImages?: CmsResponsiveImage[]; stats?: { label?: string; value?: string }[]; philosophyEyebrow?: string; philosophyHeading?: string; philosophyIntro?: string; principles?: { title?: string; description?: string }[]; clientsEyebrow?: string; clientsHeading?: string; clientsIntro?: string; clientLogos?: { imageUrl?: string; imageAlt?: string; website?: string }[]; peopleEyebrow?: string; peopleHeading?: string; people?: (Omit<DirectoryPerson, "directoryPortrait"> & { image?: CmsResponsiveImage; directoryPortrait?: CmsResponsiveImage })[]; awardsEyebrow?: string; awardsHeading?: string; awardsIntro?: string; awards?: { project?: string; award?: string; year?: string }[]; careersEyebrow?: string; valuesHeading?: string; valuesIntro?: string; values?: { icon?: string; title?: string; description?: string }[] } | null;
   const sanityClient = await getSanityClient();
   const [page, site] = await Promise.all([
     isSanityConfigured ? sanityClient.fetch<AboutData>(aboutPageQuery, {}, { next: { revalidate: 60 } }).catch(() => null) : null,
     getSiteData(),
   ]);
-  const introImages = page?.introImages?.filter((image) => image.imageUrl) || [];
-  const introCarouselImages = [
-    { imageUrl: introImages[0]?.imageUrl || "/images/about/studio-garden.png", imageAlt: introImages[0]?.imageAlt || "Garden residence designed by RC Architecture" },
-    { imageUrl: introImages[1]?.imageUrl || "/images/about/studio-ocean.png", imageAlt: introImages[1]?.imageAlt || "A calm concrete home overlooking the water" },
-    { imageUrl: introImages[2]?.imageUrl || "/images/about/studio-kitchen.png", imageAlt: introImages[2]?.imageAlt || "Warm contemporary kitchen and living space" },
+  const cmsIntroImages = page?.introImages?.filter((image) => image?.src) ?? [];
+  const introImages = [
+    resolveImage(cmsIntroImages[0], "/images/about/studio-garden.png", "Garden residence designed by RC Architecture"),
+    resolveImage(cmsIntroImages[1], "/images/about/studio-ocean.png", "A calm concrete home overlooking the water"),
+    resolveImage(cmsIntroImages[2], "/images/about/studio-kitchen.png", "Warm contemporary kitchen and living space"),
   ];
   const statItems: Array<readonly [string, string]> = page?.stats?.length ? page.stats.flatMap((item): Array<readonly [string, string]> => item.label && item.value ? [[item.label, item.value]] : []) : [["Projects we finished", "126+"], ["Our Clients", "80+"], ["Our Partners", "24+"]];
   const principleItems = page?.principles?.length ? page.principles.flatMap((item) => item.title ? [[item.title, item.description || ""]] : []) : principles;
@@ -67,8 +67,15 @@ export default async function AboutPage() {
   });
   const clientLogos: { imageUrl: string; imageAlt: string; width?: number; website?: string }[] = cmsLogos?.length ? cmsLogos : suppliedClientLogos;
   const people = page?.people?.filter((person) => person.name?.trim()) || [];
-  const portraits = people.filter((person) => person.imageUrl);
-  const directory = people.filter((person) => !person.imageUrl);
+  const portraits = people.flatMap((person) => person.image?.src
+    ? [{ ...person, image: resolveImage(person.image, person.image.src, person.name || "") }]
+    : []);
+  const directory = people.filter((person) => !person.image?.src).map((person) => ({
+    ...person,
+    directoryPortrait: person.directoryPortrait?.src
+      ? resolveImage(person.directoryPortrait, person.directoryPortrait.src, person.name || "")
+      : undefined,
+  }));
   const awardItems = page?.awards?.length ? page.awards.flatMap((item) => item.project && item.award ? [[item.project, item.award, item.year || ""]] : []) : awards;
   const valueItems = page?.values?.length ? page.values.flatMap((item) => item.title ? [{ title: item.title, icon: item.icon || "•", description: item.description || "" }] : []) : [["Open & Welcoming", "•"], ["Growth at Every Step", "∶"], ["Empathy & Kindness", "♣"]].map(([title, icon]) => ({ title, icon, description: "We do at look at sustainability as something applied on a building. We believe that sustainability should be in the DNA." }));
   const heroImage = resolveImage(page?.heroImageData, page?.heroImageUrl || "/images/home/service-architecture.jpg", page?.heroImageAlt || "Contemporary RC Architecture residence");
@@ -91,13 +98,13 @@ export default async function AboutPage() {
         <Reveal className={`${styles.introHeadline} ${layout.introHeadline}`}>
           <h2>{(page?.introHeading || "We’re a studio built on clarity,\ncare, and long-term thinking.\nDesigning and managing homes\nthat hold up over time.").split("\n").map((line) => <span key={line}>{line}<br /></span>)}</h2>
         </Reveal>
-        <div className={`${styles.photoGarden} ${layout.garden}`} style={{ position: "absolute" }} data-motion-item data-motion-image><Image src={introImages[0]?.imageUrl || "/images/about/studio-garden.png"} alt={introImages[0]?.imageAlt || "Garden residence designed by RC Architecture"} fill sizes="(max-width: 900px) 84vw, 54vw" /></div>
-        <div className={`${styles.photoOcean} ${layout.ocean}`} style={{ position: "absolute" }} data-motion-item data-motion-image><Image src={introImages[1]?.imageUrl || "/images/about/studio-ocean.png"} alt={introImages[1]?.imageAlt || "A calm concrete home overlooking the water"} fill sizes="(max-width: 900px) 84vw, 25vw" /></div>
-        <div className={`${styles.photoKitchen} ${layout.kitchen}`} style={{ position: "absolute" }} data-motion-item data-motion-image><Image src={introImages[2]?.imageUrl || "/images/about/studio-kitchen.png"} alt={introImages[2]?.imageAlt || "Warm contemporary kitchen and living space"} fill sizes="(max-width: 900px) 84vw, 32vw" /></div>
+        <div className={`${styles.photoGarden} ${layout.garden}`} data-motion-item data-motion-image><ResponsiveImage image={introImages[0]} fill sizes="54vw" /></div>
+        <div className={`${styles.photoOcean} ${layout.ocean}`} data-motion-item data-motion-image><ResponsiveImage image={introImages[1]} fill sizes="25vw" /></div>
+        <div className={`${styles.photoKitchen} ${layout.kitchen}`} data-motion-item data-motion-image><ResponsiveImage image={introImages[2]} fill sizes="32vw" /></div>
         <div className={`${styles.introCopy} ${layout.introCopy}`} data-motion-item>
           {(page?.introParagraphs?.length ? page.introParagraphs : ["We don’t follow trends or rush timelines. Every project begins with listening — to how you live, what matters most, and where clarity is missing. It’s not about surface-level change, but understanding the way a space needs to work, feel, and evolve over time. From those conversations, we shape environments with structure, rhythm, and intention.", "From those conversations, we shape environments with structure, rhythm, and intention — built for the people who use them, and made to hold up well beyond the finished photo. With experience across design, building, and project management."]).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         </div>
-        <IntroImageCarousel images={introCarouselImages} />
+        <IntroImageCarousel images={introImages} />
       </section>
 
       <AboutStats className={`${styles.stats} ${layout.stats}`} items={statItems} />
@@ -134,7 +141,7 @@ export default async function AboutPage() {
           <Reveal><h2 className={layout.peopleHeading}>{page?.peopleHeading || "People Behind\nRC Architecture."}</h2></Reveal>
           {portraits.length > 0 && <div className={`${styles.peopleGrid} ${layout.peopleGrid}`} data-card-group>{portraits.map((person, index) => (
             <article key={`${person.name}-${index}`} data-card data-motion-item>
-              <div className={styles.portrait}><Image src={person.imageUrl!} alt={person.imageAlt || person.name || ""} fill sizes="(max-width: 900px) 58vw, 16vw" /></div>
+              <div className={styles.portrait}><ResponsiveImage image={person.image} fill sizes="(max-width: 900px) 58vw, 16vw" /></div>
               <div><h3>{person.name}</h3><p>{person.role}</p></div>
             </article>
           ))}</div>}
